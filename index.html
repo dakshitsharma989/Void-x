@@ -3,182 +3,604 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>VOID X</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080609">
+<title>VOID X | Year 3000+</title>
+
 <style>
-:root{--bg:#080808;--panel:#121212;--panel2:#191919;--red:#ff2638;--text:#f5f5f5;--muted:#999;--line:#292929}
+:root{
+ --bg:#070609;--panel:#110d12;--panel2:#191017;
+ --red:#ff1238;--red2:#9f001d;--white:#f5f2f4;
+ --muted:#9c8992;--line:#4b1725;--green:#42ffac;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
-header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080808;z-index:5}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px}.logo span{color:var(--red)}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% -20%,#45101f 0%,transparent 48%),
+ linear-gradient(145deg,#050507,#10070c 60%,#050507);
+ color:var(--white);font-family:Arial,sans-serif;min-height:100vh;
+}
 button,input,textarea,select{font:inherit}
-button{background:var(--red);color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}
-button.secondary{background:#252525;border:1px solid #383838}
-button.danger{background:#6e1720}
-input,textarea,select{width:100%;background:#090909;color:white;border:1px solid #333;border-radius:8px;padding:12px;margin:6px 0 12px}
-textarea{min-height:90px;resize:vertical}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-nav{width:220px;padding:16px;border-right:1px solid var(--line);flex-shrink:0}
-nav button{display:block;width:100%;text-align:left;background:transparent;color:#bbb;margin:4px 0}
-nav button.active,nav button:hover{background:#241014;color:white;border-left:3px solid var(--red)}
-main{padding:22px;width:100%;max-width:1200px;margin:auto}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:5;background:#080609ed;
+ border-bottom:1px solid var(--line);padding:12px 16px;
+ display:flex;align-items:center;justify-content:space-between;
+ backdrop-filter:blur(14px)
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;filter:drop-shadow(0 0 9px var(--red))}
+.brand strong{letter-spacing:5px;font-size:19px}
+.brand small{display:block;color:var(--red);font-size:9px;letter-spacing:3px;margin-top:4px}
+.status{font-size:10px;color:var(--green);letter-spacing:1px}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+nav{
+ width:215px;flex-shrink:0;padding:18px 12px;
+ border-right:1px solid var(--line);background:#09070a;
+}
+nav button{
+ width:100%;text-align:left;background:transparent;color:#cbbbc2;
+ border:1px solid transparent;padding:12px;margin:3px 0;
+ border-radius:7px;font-size:13px;letter-spacing:1px;
+}
+nav button:hover,nav button.active{
+ color:white;background:linear-gradient(90deg,#50102066,#180b12);
+ border-color:#8b1c35;box-shadow:inset 3px 0 var(--red)
+}
+main{flex:1;min-width:0;padding:22px;max-width:1450px;margin:auto;width:100%}
 .page{display:none}.page.active{display:block}
-h1{font-size:27px;margin:0 0 8px}h2{font-size:19px;margin-top:25px}
-.muted{color:var(--muted)}.red{color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:10px 0}
-.stat{font-size:30px;font-weight:900;color:var(--red);margin-top:8px}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-.item{padding:12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}
-.item small{color:var(--muted);display:block;margin-top:4px}
-.pill{font-size:11px;border:1px solid #5c2028;color:#ff7580;border-radius:20px;padding:5px 8px}
-#login{max-width:390px;margin:12vh auto;padding:25px}
-#app{display:none}
-footer{text-align:center;color:#666;padding:25px;font-size:12px}
-@media(max-width:700px){.layout{display:block}nav{width:100%;display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto;margin:2px;padding:10px}main{padding:15px}header{padding:14px}}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:3px;margin:5px 0}
+h2{font-size:18px;letter-spacing:2px}
+h3{font-size:14px;letter-spacing:1px}
+.muted{color:var(--muted);font-size:12px}
+.red{color:var(--red)}
+.hero{
+ border:1px solid #7e1a32;border-radius:12px;padding:25px;
+ background:linear-gradient(120deg,#250b15dd,#100b12ee 60%,#250711);
+ position:relative;overflow:hidden;box-shadow:0 0 35px #e0003015;
+}
+.hero:after{
+ content:"";position:absolute;width:240px;height:240px;border:1px solid #ff123833;
+ border-radius:50%;right:-60px;top:-100px;box-shadow:0 0 0 20px #ff12380a,0 0 0 50px #ff123806;
+}
+.hero .eyebrow{color:var(--red);letter-spacing:4px;font-size:10px}
+.hero h1{font-size:clamp(30px,6vw,55px);margin:12px 0}
+.hero p{color:#c9b8c0;max-width:600px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin:16px 0}
+.card{
+ background:linear-gradient(145deg,#171017,#0d0a0e);
+ border:1px solid var(--line);border-radius:10px;padding:17px;
+ min-width:0;
+}
+.card .number{font-size:30px;font-weight:bold;color:var(--red);margin:10px 0}
+.card p{color:var(--muted);font-size:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.btn{
+ background:linear-gradient(135deg,#fa1740,#9f001f);color:white;
+ border:1px solid #ff526e;border-radius:6px;padding:10px 15px;
+ font-weight:bold;font-size:12px;letter-spacing:1px;
+}
+.btn.secondary{background:#171017;border-color:#622035;color:#f4dce4}
+.btn.danger{background:#300914;border-color:#8b1530}
+input,textarea,select{
+ width:100%;background:#08070a;color:white;border:1px solid #512033;
+ border-radius:6px;padding:11px;margin:6px 0;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 10px #ff123822}
+textarea{min-height:90px;resize:vertical}
+label{font-size:11px;color:#c9b6bf;letter-spacing:1px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.item{
+ border:1px solid #39202a;background:#100c11;padding:13px;
+ border-radius:7px;margin:9px 0;display:flex;gap:10px;
+ align-items:flex-start;justify-content:space-between;
+}
+.item strong{font-size:13px}.item small{display:block;color:var(--muted);margin-top:5px}
+.item.done{opacity:.55}.item.done strong{text-decoration:line-through}
+.tag{font-size:9px;color:var(--red);border:1px solid #692036;padding:4px 7px;border-radius:20px}
+.chatbox{
+ height:380px;overflow:auto;background:#08070a;border:1px solid #4b1725;
+ border-radius:9px;padding:12px;
+}
+.message{max-width:85%;padding:11px 13px;margin:10px 0;border-radius:9px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.message.bot{background:#1a1017;border:1px solid #612035}
+.message.user{background:#511020;margin-left:auto;border:1px solid #a92542}
+.chatrow{display:flex;gap:7px;margin-top:10px}
+.chatrow input{margin:0}
+.chatrow button{flex-shrink:0}
+.progress{height:8px;background:#29121a;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#a50025,#ff1744);width:0}
+.bottom-note{border-top:1px solid var(--line);margin-top:30px;padding:15px;color:#786a71;font-size:10px;text-align:center;letter-spacing:2px}
+.mobile-nav{display:none}
+#lockScreen{
+ position:fixed;inset:0;z-index:20;background:#070609;
+ display:none;align-items:center;justify-content:center;padding:20px;
+}
+.lockbox{width:min(400px,100%);text-align:center;border:1px solid #8c1934;background:#100b10;padding:25px;border-radius:12px}
+@media(max-width:760px){
+ .layout{display:block}nav{display:none}
+ main{padding:14px;padding-bottom:90px}
+ .mobile-nav{
+  display:flex;position:fixed;bottom:0;left:0;right:0;z-index:8;
+  overflow-x:auto;background:#09070af5;border-top:1px solid var(--line);
+  padding:7px;gap:5px
+ }
+ .mobile-nav button{flex:0 0 auto;background:#160d13;color:#d9c6ce;border:1px solid #46202e;border-radius:6px;padding:9px;font-size:10px}
+ .mobile-nav button.active{color:white;border-color:var(--red)}
+ .hero{padding:19px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">VOID <span>X</span></div><span class="pill">PERSONAL SYSTEM</span></header>
 
-<section id="login" class="card">
-<h1 class="red">ACCESS VOID X</h1>
-<p class="muted" id="loginInfo">Create your local access PIN.</p>
-<input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN">
-<button onclick="unlock()">ENTER SYSTEM</button>
-<p class="muted" style="font-size:12px">This is a basic local lock, not secure account authentication. Do not use a PIN you use elsewhere.</p>
-</section>
+<header>
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 100 100" aria-label="VOID X logo">
+   <path d="M50 4 L94 28 L94 72 L50 96 L6 72 L6 28 Z" fill="none" stroke="#ff1238" stroke-width="4"/>
+   <path d="M23 25 L50 70 L77 25 M23 75 L77 25 M77 75 L23 25" fill="none" stroke="#f5f2f4" stroke-width="7" stroke-linecap="square"/>
+   <path d="M50 9 L59 23 L50 19 L41 23 Z" fill="#ff1238"/>
+  </svg>
+  <div><strong>VOID X</strong><small>YEAR 3000+ SYSTEM</small></div>
+ </div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
 
-<div id="app">
 <div class="layout">
-<nav id="nav">
-<button class="active" onclick="show('dashboard',this)">⌂ Dashboard</button>
-<button onclick="show('goals',this)">◎ Goals</button>
-<button onclick="show('gaming',this)">▣ Gaming Empire</button>
-<button onclick="show('ai',this)">✦ AI Central</button>
-<button onclick="show('identity',this)">◉ Digital Identity</button>
-<button onclick="show('void',this)">⬡ Project VOID</button>
-<button onclick="show('settings',this)">⚙ Settings</button>
+<nav id="sideNav">
+ <button class="active" data-page="dashboard">⌂ &nbsp; COMMAND CENTRE</button>
+ <button data-page="goals">◇ &nbsp; MISSIONS / GOALS</button>
+ <button data-page="timetable">◷ &nbsp; TIMETABLE</button>
+ <button data-page="events">▦ &nbsp; EVENTS</button>
+ <button data-page="notes">▤ &nbsp; DATA / NOTES</button>
+ <button data-page="gaming">🎮 &nbsp; GAMING CORE</button>
+ <button data-page="ai">✧ &nbsp; VOID COMPANION</button>
+ <button data-page="profile">♜ &nbsp; PLAYER PROFILE</button>
+ <button data-page="settings">⚙ &nbsp; SYSTEM SETTINGS</button>
 </nav>
 
 <main>
-<section id="dashboard" class="page active">
-<p class="red">SYSTEM ONLINE</p><h1>Welcome to VOID X</h1>
-<p class="muted">YOUR WORLD. YOUR RULES. YOUR SYSTEM.</p>
-<div class="grid">
-<div class="card"><div class="muted">TOTAL XP</div><div class="stat" id="xpStat">0</div></div>
-<div class="card"><div class="muted">COMPLETED GOALS</div><div class="stat" id="goalStat">0</div></div>
-<div class="card"><div class="muted">GAMES TRACKED</div><div class="stat" id="gameStat">0</div></div>
-<div class="card"><div class="muted">MISSIONS DONE</div><div class="stat" id="missionStat">0</div></div>
-</div>
-<div class="card"><h2>System message</h2><p id="quote">Build your progress one action at a time.</p></div>
-<div class="card"><h2>Quick actions</h2><div class="row">
-<button onclick="show('goals')">Add a goal</button>
-<button class="secondary" onclick="show('gaming')">Track gaming</button>
-<button class="secondary" onclick="show('void')">View missions</button>
-</div></div>
+
+<section class="page active" id="dashboard">
+ <div class="hero">
+  <div class="eyebrow">VOID X // PERSONAL COMMAND CENTRE</div>
+  <h1>YOUR WORLD.<br><span class="red">YOUR RULES.</span></h1>
+  <p>Welcome to the next generation of your personal system. Plan. Focus. Achieve. Evolve.</p>
+  <div class="tag">VERSION 3.0 // YEAR 3000+</div>
+ </div>
+ <div class="section-head"><h2>◈ SYSTEM OVERVIEW</h2><span class="muted" id="todayDate"></span></div>
+ <div class="grid">
+  <div class="card"><span class="muted">ACTIVE MISSIONS</span><div class="number" id="dashGoals">0</div><p>Goals still in progress</p></div>
+  <div class="card"><span class="muted">MISSIONS COMPLETED</span><div class="number" id="dashDone">0</div><p>Total completed goals</p></div>
+  <div class="card"><span class="muted">AURA POWER</span><div class="number" id="dashAura">0+</div><p>Your personal progress points</p></div>
+  <div class="card"><span class="muted">GAMES TRACKED</span><div class="number" id="dashGames">0</div><p>Games in your library</p></div>
+ </div>
+ <div class="card">
+  <div class="section-head"><h2>DAILY PROGRESS</h2><span class="red" id="progressText">0%</span></div>
+  <div class="progress"><span id="dailyProgress"></span></div>
+  <p class="muted">Complete your missions to increase your daily progress.</p>
+ </div>
+ <div class="section-head"><h2>QUICK ACCESS</h2></div>
+ <div class="grid">
+  <button class="btn" onclick="showPage('goals')">+ NEW MISSION</button>
+  <button class="btn secondary" onclick="showPage('ai')">OPEN VOID AI</button>
+  <button class="btn secondary" onclick="showPage('gaming')">GAMING CORE</button>
+ </div>
 </section>
 
-<section id="goals" class="page">
-<h1>Command Center / Goals</h1><p class="muted">Add goals and mark them complete to earn XP.</p>
-<div class="card"><input id="goalInput" placeholder="Write a goal"><button onclick="addGoal()">ADD GOAL</button></div>
-<div class="card"><h2>Your goals</h2><div id="goalList"></div></div>
+<section class="page" id="goals">
+ <div class="section-head"><h1>MISSIONS / GOALS</h1><span class="tag">DAILY PROTOCOL</span></div>
+ <div class="card">
+  <h3>CREATE A MISSION</h3>
+  <input id="goalTitle" placeholder="Mission title">
+  <textarea id="goalContext" placeholder="Mission details / context"></textarea>
+  <button class="btn" onclick="addGoal()">+ ADD MISSION</button>
+ </div>
+ <div class="section-head"><h2>TODAY'S MISSIONS</h2><span class="muted" id="goalCount">0 missions</span></div>
+ <div id="goalList"></div>
+ <div class="section-head"><h2>MISSION HISTORY</h2></div>
+ <div id="goalHistory"></div>
 </section>
 
-<section id="gaming" class="page">
-<h1>Gaming Empire</h1><p class="muted">Track sessions manually. This website cannot automatically watch other games running on your phone.</p>
-<div class="card">
-<h2>New gaming session</h2>
-<input id="gameName" placeholder="Game name (Minecraft, Roblox...)">
-<div class="row"><input id="gameMinutes" type="number" min="1" placeholder="Minutes played"><input id="gamePerformance" type="number" min="0" max="100" placeholder="Your session score /100"></div>
-<button onclick="addGame()">SAVE SESSION</button>
-</div>
-<div class="grid">
-<div class="card"><div class="muted">SESSIONS</div><div class="stat" id="sessions">0</div></div>
-<div class="card"><div class="muted">AVERAGE SESSION SCORE</div><div class="stat" id="average">0</div></div>
-</div>
-<div class="card"><h2>Game history</h2><div id="gameList"></div></div>
-<div class="card"><h2>Skill rating</h2><p class="muted">Enter a score based on real performance evidence. These are personal estimates, not automatic game rankings.</p>
-<input id="skillGame" placeholder="Game name"><input id="skillScore" type="number" min="0" max="100" placeholder="Skill score /100"><button onclick="saveSkill()">SAVE SKILL SCORE</button>
-<div id="skillList"></div><h2 id="combined">Combined score: —</h2>
-</div>
+<section class="page" id="timetable">
+ <div class="section-head"><h1>TIMETABLE</h1><span class="tag">DAILY ROUTINE</span></div>
+ <div class="card">
+  <h3>ADD ROUTINE</h3>
+  <input id="routineTitle" placeholder="Activity e.g. Go to school">
+  <div class="formgrid">
+   <div><label>START TIME</label><input id="routineStart" type="time"></div>
+   <div><label>END TIME</label><input id="routineEnd" type="time"></div>
+  </div>
+  <button class="btn" onclick="addRoutine()">+ ADD TO TIMETABLE</button>
+ </div>
+ <div id="routineList"></div>
+ <p class="muted">This timetable is separate from your missions. Browser notifications depend on device permission and browser support.</p>
 </section>
 
-<section id="ai" class="page">
-<h1>AI Central</h1><p class="muted">Free built-in tools. This version does not connect to an online AI service.</p>
-<div class="card"><h2>VOID Companion</h2><textarea id="compInput" placeholder="Ask for ideas, a plan, or a calculation..."></textarea>
-<div class="row"><button onclick="companion()">ASK VOID</button><button class="secondary" onclick="speak()">READ ANSWER</button></div>
-<div class="card" id="compAnswer">VOID Companion is ready.</div></div>
-<div class="card"><h2>Quick calculator</h2><input id="calcInput" placeholder="Example: 25*4+10"><button onclick="calculate()">CALCULATE</button><p id="calcAnswer"></p></div>
+<section class="page" id="events">
+ <div class="section-head"><h1>EVENT MATRIX</h1><span class="tag">CALENDAR</span></div>
+ <div class="card">
+  <h3>REGISTER EVENT</h3>
+  <input id="eventTitle" placeholder="Event name">
+  <label>EVENT DATE</label><input id="eventDate" type="date">
+  <textarea id="eventDesc" placeholder="Event description"></textarea>
+  <select id="eventRepeat"><option value="once">This year only</option><option value="yearly">Every year</option></select>
+  <button class="btn" onclick="addEvent()">+ SAVE EVENT</button>
+ </div>
+ <div class="section-head"><h2>UPCOMING EVENTS</h2></div>
+ <div id="eventList"></div>
 </section>
 
-<section id="identity" class="page">
-<h1>Digital Identity</h1>
-<div class="card"><input id="profileName" placeholder="Display name"><textarea id="profileBio" placeholder="Your bio"></textarea><button onclick="saveProfile()">SAVE PROFILE</button></div>
-<div class="card"><h2 id="profileTitle">VOID USER</h2><p id="profileText" class="muted">Your profile bio appears here.</p></div>
+<section class="page" id="notes">
+ <div class="section-head"><h1>DATA / NOTES</h1><span class="tag">PERSONAL ARCHIVE</span></div>
+ <div class="card">
+  <input id="noteTitle" placeholder="Note title">
+  <textarea id="noteText" placeholder="Write your thoughts, plans or ideas..."></textarea>
+  <button class="btn" onclick="addNote()">SAVE NOTE</button>
+ </div>
+ <div class="section-head"><h2>YOUR ARCHIVE</h2></div>
+ <div id="noteList"></div>
 </section>
 
-<section id="void" class="page">
-<h1>Project VOID</h1><p class="muted">Complete missions and earn XP.</p>
-<div class="card"><h2>Active missions</h2><div id="missionList"></div></div>
-<div class="card"><h2>Create a mission</h2><input id="missionInput" placeholder="Mission name"><button onclick="addMission()">CREATE MISSION</button></div>
+<section class="page" id="gaming">
+ <div class="section-head"><h1>GAMING CORE</h1><span class="tag">PLAYER ANALYTICS</span></div>
+ <div class="card">
+  <h3>ADD GAME</h3>
+  <input id="gameName" placeholder="Game name e.g. Minecraft">
+  <button class="btn" onclick="addGame()">+ ADD GAME</button>
+ </div>
+ <div id="gameList"></div>
+ <div class="card">
+  <h3>RECORD A SESSION</h3>
+  <select id="sessionGame"></select>
+  <div class="formgrid">
+   <div><label>PLAYTIME (MINUTES)</label><input id="sessionMinutes" type="number" min="0" placeholder="Minutes"></div>
+   <div><label>PERFORMANCE SCORE (0-100)</label><input id="sessionScore" type="number" min="0" max="100" placeholder="Score"></div>
+  </div>
+  <input id="sessionNotes" placeholder="Session notes / achievement">
+  <button class="btn" onclick="addSession()">SAVE SESSION</button>
+ </div>
+ <div class="section-head"><h2>PLAYER SKILL RATING</h2></div>
+ <div class="grid">
+  <div class="card"><span class="muted">OVERALL SCORE</span><div class="number" id="overallSkill">0/100</div></div>
+  <div class="card"><span class="muted">SESSIONS</span><div class="number" id="sessionCount">0</div></div>
+ </div>
+ <p class="muted">Skill scores are estimates based on recorded performance only. Manual entries are not independently verified. Automatic tracking requires supported game integrations.</p>
+ <div id="sessionList"></div>
 </section>
 
-<section id="settings" class="page">
-<h1>System Settings</h1>
-<div class="card"><h2>Backup</h2><p class="muted">Download a copy of your local VOID X data.</p><button onclick="backup()">EXPORT BACKUP</button><input type="file" id="restoreFile" accept="application/json" onchange="restore(event)"><button class="secondary" onclick="lock()">LOCK VOID X</button></div>
-<div class="card"><h2>Reset data</h2><p class="muted">This permanently clears this browser's saved VOID X data.</p><button class="danger" onclick="resetData()">RESET ALL DATA</button></div>
+<section class="page" id="ai">
+ <div class="section-head"><h1>VOID COMPANION</h1><span class="tag">LOCAL AI MODE</span></div>
+ <div class="hero" style="padding:16px;margin-bottom:13px">
+  <div class="eyebrow">VOID X // COMPANION INTERFACE</div>
+  <h2>HOW CAN I ASSIST YOU?</h2>
+  <p>Talk about your plans, goals, gaming or daily productivity.</p>
+ </div>
+ <div class="chatbox" id="chatBox">
+  <div class="message bot">VOID X SYSTEM INITIALIZED.\nWelcome to your command centre. How can I help you today?</div>
+ </div>
+ <div class="chatrow">
+  <input id="chatInput" placeholder="Enter your message..." onkeydown="if(event.key==='Enter')sendChat()">
+  <button class="btn" onclick="sendChat()">SEND</button>
+ </div>
+ <div class="grid">
+  <button class="btn secondary" onclick="startVoice()">🎙 VOICE INPUT</button>
+  <button class="btn secondary" onclick="speakLast()">🔊 READ LAST REPLY</button>
+  <button class="btn secondary" onclick="clearChat()">CLEAR CHAT</button>
+ </div>
+ <p class="muted">This built-in companion works offline with preset responses. It is not a connected large language model. Voice features depend on browser support.</p>
 </section>
-<footer>VOID X • V1 • LOCAL-FIRST PROTOTYPE</footer>
+
+<section class="page" id="profile">
+ <div class="section-head"><h1>PLAYER PROFILE</h1><span class="tag">IDENTITY CORE</span></div>
+ <div class="hero">
+  <div class="eyebrow">PLAYER // USER PROFILE</div>
+  <h1 id="profileName">VOID PLAYER</h1>
+  <p>Personal command profile. Your progress is stored on this device.</p>
+ </div>
+ <div class="card">
+  <label>DISPLAY NAME</label><input id="displayName" placeholder="Your player name">
+  <button class="btn" onclick="saveProfile()">SAVE PROFILE</button>
+ </div>
+ <div class="grid">
+  <div class="card"><span class="muted">AURA POWER</span><div class="number" id="profileAura">0+</div></div>
+  <div class="card"><span class="muted">COMPLETED MISSIONS</span><div class="number" id="profileDone">0</div></div>
+ </div>
+ <div class="card">
+  <h3>AURA SYSTEM</h3>
+  <p class="muted">Earn points by completing missions and recording progress. Aura is a playful progress score, not a measure of personal worth.</p>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="section-head"><h1>SYSTEM SETTINGS</h1><span class="tag">CONTROL PANEL</span></div>
+ <div class="card">
+  <h3>DATA CONTROL</h3>
+  <p class="muted">Export a backup of your VOID X data or restore a previous backup.</p>
+  <button class="btn" onclick="exportBackup()">EXPORT FULL BACKUP</button>
+  <input type="file" id="restoreFile" accept="application/json">
+  <button class="btn secondary" onclick="restoreBackup()">RESTORE BACKUP</button>
+ </div>
+ <div class="card">
+  <h3>NOTIFICATION PERMISSION</h3>
+  <p class="muted">Allow browser notifications if your browser supports them. This page does not run scheduled alerts reliably while fully closed.</p>
+  <button class="btn secondary" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button>
+ </div>
+ <div class="card">
+  <h3>LOCAL ACCESS LOCK</h3>
+  <p class="muted">Optional convenience PIN. This is not secure authentication and does not protect data from someone with access to your browser storage.</p>
+  <input id="newPin" type="password" maxlength="12" placeholder="Set a local PIN">
+  <button class="btn secondary" onclick="setPin()">SAVE LOCAL PIN</button>
+  <button class="btn danger" onclick="removePin()">REMOVE PIN</button>
+ </div>
+ <div class="card">
+  <h3>DANGER ZONE</h3>
+  <button class="btn danger" onclick="resetAll()">RESET ALL LOCAL DATA</button>
+ </div>
+</section>
+
+<div class="bottom-note">VOID X // YEAR 3000+ // POWERED BY YOUR DISCIPLINE</div>
 </main>
 </div>
+
+<div class="mobile-nav" id="mobileNav">
+ <button class="active" data-page="dashboard">HOME</button>
+ <button data-page="goals">GOALS</button>
+ <button data-page="timetable">TIME</button>
+ <button data-page="events">EVENTS</button>
+ <button data-page="notes">NOTES</button>
+ <button data-page="gaming">GAMES</button>
+ <button data-page="ai">AI</button>
+ <button data-page="profile">PROFILE</button>
+ <button data-page="settings">SETTINGS</button>
+</div>
+
+<div id="lockScreen">
+ <div class="lockbox">
+  <svg class="logo" style="width:70px;height:70px" viewBox="0 0 100 100">
+   <path d="M50 4 L94 28 L94 72 L50 96 L6 72 L6 28 Z" fill="none" stroke="#ff1238" stroke-width="4"/>
+   <path d="M23 25 L50 70 L77 25 M23 75 L77 25 M77 75 L23 25" fill="none" stroke="#f5f2f4" stroke-width="7"/>
+  </svg>
+  <h2>VOID X ACCESS</h2>
+  <p class="muted">ENTER YOUR LOCAL PIN</p>
+  <input id="unlockPin" type="password" placeholder="PIN" maxlength="12">
+  <button class="btn" onclick="unlock()">UNLOCK SYSTEM</button>
+  <p id="lockError" class="red"></p>
+ </div>
 </div>
 
 <script>
-const KEY="voidx_v1_data";
-let data={pinHash:"",goals:[],games:[],skills:[],missions:[
-"Complete one daily goal","Practice a useful skill","Review your weekly progress"
-],xp:0,profile:{name:"",bio:""}};
-
-function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d)data={...data,...d}}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return String(h>>>0)}
+const KEY="voidx_year3000_data_v1";
+const defaults={
+ goals:[],goalHistory:[],routines:[],events:[],notes:[],
+ games:[],sessions:[],aura:0,profile:"VOID PLAYER",pin:""
+};
+let data;
+try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}
+catch(e){data={...defaults}}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ renderAll();
+}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function addGoal(){
+ const title=document.getElementById("goalTitle").value.trim();
+ const context=document.getElementById("goalContext").value.trim();
+ if(!title)return alert("Enter a mission title.");
+ data.goals.push({id:Date.now(),title,context,done:false,date:new Date().toISOString().slice(0,10)});
+ document.getElementById("goalTitle").value="";
+ document.getElementById("goalContext").value="";
+ save();
+}
+function toggleGoal(id){
+ const g=data.goals.find(x=>x.id===id);if(!g)return;
+ g.done=!g.done;
+ if(g.done)data.aura+=100;
+ save();
+}
+function deleteGoal(id){
+ if(!confirm("Delete this mission?"))return;
+ data.goals=data.goals.filter(x=>x.id!==id);save();
+}
+function addRoutine(){
+ const title=document.getElementById("routineTitle").value.trim();
+ const start=document.getElementById("routineStart").value;
+ const end=document.getElementById("routineEnd").value;
+ if(!title||!start)return alert("Enter an activity and start time.");
+ data.routines.push({id:Date.now(),title,start,end});
+ document.getElementById("routineTitle").value="";
+ save();
+}
+function deleteRoutine(id){data.routines=data.routines.filter(x=>x.id!==id);save()}
+function addEvent(){
+ const title=document.getElementById("eventTitle").value.trim();
+ const date=document.getElementById("eventDate").value;
+ if(!title||!date)return alert("Enter event name and date.");
+ data.events.push({id:Date.now(),title,date,desc:document.getElementById("eventDesc").value,repeat:document.getElementById("eventRepeat").value});
+ document.getElementById("eventTitle").value="";
+ document.getElementById("eventDesc").value="";
+ save();
+}
+function deleteEvent(id){data.events=data.events.filter(x=>x.id!==id);save()}
+function addNote(){
+ const title=document.getElementById("noteTitle").value.trim();
+ const text=document.getElementById("noteText").value.trim();
+ if(!title&&!text)return alert("Write something first.");
+ data.notes.unshift({id:Date.now(),title:title||"Untitled note",text,date:new Date().toLocaleString()});
+ document.getElementById("noteTitle").value="";
+ document.getElementById("noteText").value="";
+ save();
+}
+function deleteNote(id){data.notes=data.notes.filter(x=>x.id!==id);save()}
+function addGame(){
+ const name=document.getElementById("gameName").value.trim();
+ if(!name)return alert("Enter a game name.");
+ if(data.games.some(g=>g.name.toLowerCase()===name.toLowerCase()))return alert("Game already exists.");
+ data.games.push({id:Date.now(),name});
+ document.getElementById("gameName").value="";
+ save();
+}
+function deleteGame(id){
+ data.games=data.games.filter(g=>g.id!==id);
+ data.sessions=data.sessions.filter(s=>s.gameId!==id);save();
+}
+function addSession(){
+ const gameId=Number(document.getElementById("sessionGame").value);
+ const minutes=Number(document.getElementById("sessionMinutes").value);
+ const score=Number(document.getElementById("sessionScore").value);
+ if(!gameId)return alert("Add and select a game first.");
+ if(!Number.isFinite(score)||score<0||score>100)return alert("Enter a performance score from 0 to 100.");
+ data.sessions.unshift({id:Date.now(),gameId,minutes:Math.max(0,minutes||0),score,notes:document.getElementById("sessionNotes").value,date:new Date().toLocaleString()});
+ document.getElementById("sessionMinutes").value="";
+ document.getElementById("sessionScore").value="";
+ document.getElementById("sessionNotes").value="";
+ save();
+}
+function saveProfile(){
+ const name=document.getElementById("displayName").value.trim();
+ if(!name)return alert("Enter a display name.");
+ data.profile=name;save();
+}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="VOID-X-backup.json";a.click();
+ URL.revokeObjectURL(url);
+}
+function restoreBackup(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("Choose a backup file first.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const restored=JSON.parse(reader.result);
+   if(!restored||typeof restored!=="object")throw Error();
+   data={...defaults,...restored};save();alert("Backup restored.");
+  }catch(e){alert("Invalid backup file.");}
+ };
+ reader.readAsText(file);
+}
+function enableNotifications(){
+ if(!("Notification" in window))return alert("Notifications are not supported by this browser.");
+ Notification.requestPermission().then(p=>alert("Notification permission: "+p));
+}
+function setPin(){
+ const pin=document.getElementById("newPin").value;
+ if(pin.length<4)return alert("Use at least 4 characters for your local PIN.");
+ data.pin=pin;save();document.getElementById("newPin").value="";
+ alert("Local convenience lock saved.");
+}
+function removePin(){
+ if(!confirm("Remove the local PIN lock?"))return;
+ data.pin="";save();document.getElementById("lockScreen").style.display="none";
+}
 function unlock(){
-let p=document.getElementById("pin").value;if(p.length<4){alert("Use at least 4 digits or characters.");return}
-if(!data.pinHash){data.pinHash=hash(p);save();openApp();alert("Local PIN created. Keep your backup safe.");return}
-if(hash(p)!==data.pinHash){alert("Incorrect PIN.");return}openApp()
+ if(document.getElementById("unlockPin").value===data.pin){
+  document.getElementById("lockScreen").style.display="none";
+  document.getElementById("lockError").textContent="";
+ }else document.getElementById("lockError").textContent="ACCESS DENIED";
 }
-function openApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";render()}
-function lock(){document.getElementById("app").style.display="none";document.getElementById("login").style.display="block";document.getElementById("pin").value=""}
-function show(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");}
-function addGoal(){let v=goalInput.value.trim();if(!v)return;data.goals.push({text:v,done:false});goalInput.value="";save()}
-function finishGoal(i){if(data.goals[i].done)return;data.goals[i].done=true;data.xp+=10;save()}
-function addGame(){let name=gameName.value.trim(),mins=Number(gameMinutes.value),score=Number(gamePerformance.value);if(!name||mins<1||score<0||score>100||gamePerformance.value===""){alert("Enter a game, minutes and score from 0 to 100.");return}data.games.unshift({name,mins,score,date:new Date().toLocaleString()});data.xp+=5;gameName.value="";gameMinutes.value="";gamePerformance.value="";save()}
-function saveSkill(){let name=skillGame.value.trim(),score=Number(skillScore.value);if(!name||skillScore.value===""||score<0||score>100){alert("Enter a game and score from 0 to 100.");return}let found=data.skills.find(x=>x.name.toLowerCase()===name.toLowerCase());if(found)found.score=score;else data.skills.push({name,score});skillGame.value="";skillScore.value="";save()}
-function addMission(){let v=missionInput.value.trim();if(!v)return;data.missions.push(v);missionInput.value="";save()}
-function finishMission(i){if(data.missions[i].done)return;data.missions[i]={text:data.missions[i].text||data.missions[i],done:true};data.xp+=20;save()}
-function saveProfile(){data.profile={name:profileName.value.trim(),bio:profileBio.value.trim()};save()}
-function companion(){let q=compInput.value.trim();if(!q)return;let answer="Try breaking this into one small action, one clear deadline, and one way to check your progress.";if(/hello|hi|hey/i.test(q))answer="VOID Companion online. What are you working on today?";else if(/plan|study|routine/i.test(q))answer="Make a short list: 1) Choose your most important task. 2) Work on it for 20 minutes. 3) Take a short break. 4) Review what you finished.";else if(/confidence|respect/i.test(q))answer="Speak clearly, keep your promises to yourself, and treat others respectfully. Confidence grows through practice.";else if(/idea/i.test(q))answer="Try a daily mission, a skill practice log, or a weekly progress review.";document.getElementById("compAnswer").textContent=answer}
-function speak(){let t=document.getElementById("compAnswer").textContent;if("speechSynthesis"in window)speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
-function calculate(){try{let s=calcInput.value.trim();if(!/^[0-9+\-*/().% ]+$/.test(s))throw 0;let r=Function('"use strict";return ('+s+')')();if(!Number.isFinite(r))throw 0;calcAnswer.textContent="Result: "+r}catch(e){calcAnswer.textContent="Enter a valid basic calculation."}}
-function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="VOID-X-backup.json";a.click();URL.revokeObjectURL(a.href)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.goals)||!Array.isArray(d.games))throw 0;data={...data,...d};save();alert("Backup restored.")}catch(x){alert("That backup file is not valid.")}};r.readAsText(f)}
-function resetData(){if(confirm("Delete all VOID X data from this browser? Export a backup first if needed.")){localStorage.removeItem(KEY);location.reload()}}
-function render(){
-xpStat.textContent=data.xp;goalStat.textContent=data.goals.filter(x=>x.done).length;gameStat.textContent=new Set(data.games.map(x=>x.name.toLowerCase())).size;missionStat.textContent=data.missions.filter(x=>x.done).length;
-goalList.innerHTML=data.goals.map((g,i)=>`<div class="item"><span>${g.done?"✅":"◯"} ${esc(g.text)}</span>${g.done?'<span class="pill">DONE</span>':`<button onclick="finishGoal(${i})">DONE</button>`}</div>`).join("")||'<p class="muted">No goals yet.</p>';
-gameList.innerHTML=data.games.map(g=>`<div class="item"><span><b>${esc(g.name)}</b><small>${g.mins} min • ${g.date}</small></span><span class="pill">${g.score}/100</span></div>`).join("")||'<p class="muted">No sessions yet.</p>';
-sessions.textContent=data.games.length;average.textContent=data.games.length?Math.round(data.games.reduce((a,b)=>a+b.score,0)/data.games.length):0;
-skillList.innerHTML=data.skills.map(s=>`<div class="item">${esc(s.name)} <span class="pill">${s.score}/100</span></div>`).join("");
-combined.textContent="Combined score: "+(data.skills.length?Math.round(data.skills.reduce((a,b)=>a+b.score,0)/data.skills.length)+"/100":"—");
-missionList.innerHTML=data.missions.map((m,i)=>{let t=typeof m==="string"?m:m.text;let done=typeof m==="object"&&m.done;return `<div class="item"><span>${done?"✅":"⬡"} ${esc(t)}</span>${done?'<span class="pill">DONE</span>':`<button onclick="finishMission(${i})">COMPLETE</button>`}</div>`}).join("");
-profileName.value=data.profile.name||"";profileBio.value=data.profile.bio||"";profileTitle.textContent=data.profile.name||"VOID USER";profileText.textContent=data.profile.bio||"Your profile bio appears here.";
+function resetAll(){
+ if(!confirm("This permanently clears all VOID X data stored in this browser. Export a backup first if needed. Continue?"))return;
+ localStorage.removeItem(KEY);data={...defaults};renderAll();
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-load();
-if(data.pinHash)loginInfo.textContent="Enter your local PIN to continue.";
+function addMessage(text,type){
+ const box=document.getElementById("chatBox");
+ const div=document.createElement("div");div.className="message "+type;
+ div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+let lastReply="";
+function sendChat(){
+ const input=document.getElementById("chatInput");
+ const msg=input.value.trim();if(!msg)return;
+ addMessage(msg,"user");input.value="";
+ const reply=companionReply(msg);lastReply=reply;
+ setTimeout(()=>addMessage(reply,"bot"),180);
+}
+function companionReply(msg){
+ const m=msg.toLowerCase();
+ if(/hello|hi|hey/.test(m))return "VOID X ONLINE. Hello! What mission are we working on today?";
+ if(/goal|mission|task/.test(m))return "Open MISSIONS / GOALS and add one clear task. Make it specific and realistic.";
+ if(/aura|confidence|respect/.test(m))return "Real confidence comes from keeping promises to yourself, learning, and treating others with respect. Choose one small action and complete it.";
+ if(/game|gaming|minecraft|roblox|free fire/.test(m))return "Open GAMING CORE to add a game and record a session. Record honest performance scores so your stats stay meaningful.";
+ if(/time|routine|timetable|school/.test(m))return "Open TIMETABLE and add your activities with start and end times. Keep rest and study time balanced.";
+ if(/note|idea|write/.test(m))return "Open DATA / NOTES to save that idea in your personal archive.";
+ if(/event|birthday|calendar/.test(m))return "Open EVENT MATRIX to save an event and choose whether it repeats yearly.";
+ if(/help|commands/.test(m))return "I can guide you through missions, routines, events, notes, gaming records and your profile. Try asking: 'Help me plan my day.'";
+ if(/plan my day|plan today/.test(m))return "Try this: 1. Choose your most important task. 2. Set a realistic study or work block. 3. Add breaks. 4. Review your progress at the end of the day.";
+ return "VOID X received your message. This offline companion has limited built-in replies. For open-ended AI conversations, a secure online AI connection will be needed.";
+}
+function clearChat(){
+ if(!confirm("Clear this chat?"))return;
+ document.getElementById("chatBox").innerHTML='<div class="message bot">VOID X SYSTEM INITIALIZED. How can I help?</div>';
+ lastReply="";
+}
+function speakLast(){
+ if(!lastReply)return alert("There is no assistant reply to read yet.");
+ if(!("speechSynthesis" in window))return alert("Speech output is not supported.");
+ speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastReply));
+}
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert("Voice input is not supported in this browser.");
+ const r=new SR();r.lang="en-IN";r.onresult=e=>{document.getElementById("chatInput").value=e.results[0][0].transcript;};
+ r.start();
+}
+function itemHTML(title,detail,tag,buttons){
+ return `<div class="item"><div><strong>${safe(title)}</strong><small>${safe(detail||"")}</small></div><div>${tag?`<span class="tag">${safe(tag)}</span>`:""} ${buttons||""}</div></div>`;
+}
+function renderAll(){
+ const active=data.goals.filter(g=>!g.done);
+ const done=data.goals.filter(g=>g.done);
+ document.getElementById("goalCount").textContent=data.goals.length+" missions";
+ document.getElementById("goalList").innerHTML=data.goals.length?data.goals.map(g=>itemHTML(g.title,g.context,g.done?"COMPLETED":"ACTIVE",`<button class="btn secondary" onclick="toggleGoal(${g.id})">${g.done?"UNDO":"DONE"}</button> <button class="btn danger" onclick="deleteGoal(${g.id})">×</button>`)).join(""):"<p class='muted'>No missions yet. Add your first mission above.</p>";
+ document.getElementById("goalHistory").innerHTML=done.length?done.map(g=>itemHTML(g.title,g.date,"COMPLETED")).join(""):"<p class='muted'>Completed missions will appear here.</p>";
+ document.getElementById("routineList").innerHTML=data.routines.length?data.routines.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(r=>itemHTML(r.title,(r.start||"")+(r.end?" – "+r.end:""),"ROUTINE",`<button class="btn danger" onclick="deleteRoutine(${r.id})">×</button>`)).join(""):"<p class='muted'>No timetable activities added.</p>";
+ document.getElementById("eventList").innerHTML=data.events.length?data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>itemHTML(e.title,e.date+" · "+e.desc,e.repeat==="yearly"?"YEARLY":"ONCE",`<button class="btn danger" onclick="deleteEvent(${e.id})">×</button>`)).join(""):"<p class='muted'>No events saved.</p>";
+ document.getElementById("noteList").innerHTML=data.notes.length?data.notes.map(n=>itemHTML(n.title,n.date+" · "+n.text,"ARCHIVE",`<button class="btn danger" onclick="deleteNote(${n.id})">×</button>`)).join(""):"<p class='muted'>Your notes will appear here.</p>";
+ document.getElementById("gameList").innerHTML=data.games.length?data.games.map(g=>itemHTML(g.name,"Game library entry","GAME",`<button class="btn danger" onclick="deleteGame(${g.id})">×</button>`)).join(""):"<p class='muted'>Add your first game.</p>";
+ document.getElementById("sessionGame").innerHTML=data.games.map(g=>`<option value="${g.id}">${safe(g.name)}</option>`).join("")||'<option value="">No games added</option>';
+ document.getElementById("sessionList").innerHTML=data.sessions.length?data.sessions.map(s=>{const g=data.games.find(x=>x.id===s.gameId);return itemHTML(g?g.name:"Unknown game",s.date+" · "+s.minutes+" min · "+s.notes,s.score+"/100");}).join(""):"<p class='muted'>No sessions recorded.</p>";
+ const avg=data.sessions.length?Math.round(data.sessions.reduce((a,s)=>a+s.score,0)/data.sessions.length):0;
+ document.getElementById("overallSkill").textContent=avg+"/100";
+ document.getElementById("sessionCount").textContent=data.sessions.length;
+ document.getElementById("dashGoals").textContent=active.length;
+ document.getElementById("dashDone").textContent=done.length;
+ document.getElementById("dashAura").textContent=data.aura.toLocaleString()+"+";
+ document.getElementById("dashGames").textContent=data.games.length;
+ document.getElementById("profileAura").textContent=data.aura.toLocaleString()+"+";
+ document.getElementById("profileDone").textContent=done.length;
+ document.getElementById("profileName").textContent=data.profile||"VOID PLAYER";
+ document.getElementById("displayName").value=data.profile||"";
+ const percent=data.goals.length?Math.round(done.length/data.goals.length*100):0;
+ document.getElementById("progressText").textContent=percent+"%";
+ document.getElementById("dailyProgress").style.width=percent+"%";
+ document.getElementById("todayDate").textContent=new Date().toLocaleDateString();
+}
+function archiveOldGoals(){
+ const today=new Date().toISOString().slice(0,10);
+ const old=data.goals.filter(g=>g.date&&g.date<today);
+ if(old.length){
+  data.goalHistory.push(...old.map(g=>({...g,archived:new Date().toISOString()})));
+  data.goals=data.goals.filter(g=>!old.includes(g));save();
+ }
+}
+function checkLock(){
+ if(data.pin){
+  document.getElementById("lockScreen").style.display="flex";
+ }
+}
+archiveOldGoals();
+renderAll();
+checkLock();
 </script>
 </body>
 </html>
