@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>VOID X</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#191919;--red:#ff2638;--text:#f5f5f5;--muted:#999;--line:#292929}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080808;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}.logo span{color:var(--red)}
+button,input,textarea,select{font:inherit}
+button{background:var(--red);color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}
+button.secondary{background:#252525;border:1px solid #383838}
+button.danger{background:#6e1720}
+input,textarea,select{width:100%;background:#090909;color:white;border:1px solid #333;border-radius:8px;padding:12px;margin:6px 0 12px}
+textarea{min-height:90px;resize:vertical}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav{width:220px;padding:16px;border-right:1px solid var(--line);flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:#bbb;margin:4px 0}
+nav button.active,nav button:hover{background:#241014;color:white;border-left:3px solid var(--red)}
+main{padding:22px;width:100%;max-width:1200px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin:0 0 8px}h2{font-size:19px;margin-top:25px}
+.muted{color:var(--muted)}.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:10px 0}
+.stat{font-size:30px;font-weight:900;color:var(--red);margin-top:8px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.item{padding:12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.item small{color:var(--muted);display:block;margin-top:4px}
+.pill{font-size:11px;border:1px solid #5c2028;color:#ff7580;border-radius:20px;padding:5px 8px}
+#login{max-width:390px;margin:12vh auto;padding:25px}
+#app{display:none}
+footer{text-align:center;color:#666;padding:25px;font-size:12px}
+@media(max-width:700px){.layout{display:block}nav{width:100%;display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto;margin:2px;padding:10px}main{padding:15px}header{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="logo">VOID <span>X</span></div><span class="pill">PERSONAL SYSTEM</span></header>
+
+<section id="login" class="card">
+<h1 class="red">ACCESS VOID X</h1>
+<p class="muted" id="loginInfo">Create your local access PIN.</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN">
+<button onclick="unlock()">ENTER SYSTEM</button>
+<p class="muted" style="font-size:12px">This is a basic local lock, not secure account authentication. Do not use a PIN you use elsewhere.</p>
+</section>
+
+<div id="app">
+<div class="layout">
+<nav id="nav">
+<button class="active" onclick="show('dashboard',this)">⌂ Dashboard</button>
+<button onclick="show('goals',this)">◎ Goals</button>
+<button onclick="show('gaming',this)">▣ Gaming Empire</button>
+<button onclick="show('ai',this)">✦ AI Central</button>
+<button onclick="show('identity',this)">◉ Digital Identity</button>
+<button onclick="show('void',this)">⬡ Project VOID</button>
+<button onclick="show('settings',this)">⚙ Settings</button>
+</nav>
+
+<main>
+<section id="dashboard" class="page active">
+<p class="red">SYSTEM ONLINE</p><h1>Welcome to VOID X</h1>
+<p class="muted">YOUR WORLD. YOUR RULES. YOUR SYSTEM.</p>
+<div class="grid">
+<div class="card"><div class="muted">TOTAL XP</div><div class="stat" id="xpStat">0</div></div>
+<div class="card"><div class="muted">COMPLETED GOALS</div><div class="stat" id="goalStat">0</div></div>
+<div class="card"><div class="muted">GAMES TRACKED</div><div class="stat" id="gameStat">0</div></div>
+<div class="card"><div class="muted">MISSIONS DONE</div><div class="stat" id="missionStat">0</div></div>
+</div>
+<div class="card"><h2>System message</h2><p id="quote">Build your progress one action at a time.</p></div>
+<div class="card"><h2>Quick actions</h2><div class="row">
+<button onclick="show('goals')">Add a goal</button>
+<button class="secondary" onclick="show('gaming')">Track gaming</button>
+<button class="secondary" onclick="show('void')">View missions</button>
+</div></div>
+</section>
+
+<section id="goals" class="page">
+<h1>Command Center / Goals</h1><p class="muted">Add goals and mark them complete to earn XP.</p>
+<div class="card"><input id="goalInput" placeholder="Write a goal"><button onclick="addGoal()">ADD GOAL</button></div>
+<div class="card"><h2>Your goals</h2><div id="goalList"></div></div>
+</section>
+
+<section id="gaming" class="page">
+<h1>Gaming Empire</h1><p class="muted">Track sessions manually. This website cannot automatically watch other games running on your phone.</p>
+<div class="card">
+<h2>New gaming session</h2>
+<input id="gameName" placeholder="Game name (Minecraft, Roblox...)">
+<div class="row"><input id="gameMinutes" type="number" min="1" placeholder="Minutes played"><input id="gamePerformance" type="number" min="0" max="100" placeholder="Your session score /100"></div>
+<button onclick="addGame()">SAVE SESSION</button>
+</div>
+<div class="grid">
+<div class="card"><div class="muted">SESSIONS</div><div class="stat" id="sessions">0</div></div>
+<div class="card"><div class="muted">AVERAGE SESSION SCORE</div><div class="stat" id="average">0</div></div>
+</div>
+<div class="card"><h2>Game history</h2><div id="gameList"></div></div>
+<div class="card"><h2>Skill rating</h2><p class="muted">Enter a score based on real performance evidence. These are personal estimates, not automatic game rankings.</p>
+<input id="skillGame" placeholder="Game name"><input id="skillScore" type="number" min="0" max="100" placeholder="Skill score /100"><button onclick="saveSkill()">SAVE SKILL SCORE</button>
+<div id="skillList"></div><h2 id="combined">Combined score: —</h2>
+</div>
+</section>
+
+<section id="ai" class="page">
+<h1>AI Central</h1><p class="muted">Free built-in tools. This version does not connect to an online AI service.</p>
+<div class="card"><h2>VOID Companion</h2><textarea id="compInput" placeholder="Ask for ideas, a plan, or a calculation..."></textarea>
+<div class="row"><button onclick="companion()">ASK VOID</button><button class="secondary" onclick="speak()">READ ANSWER</button></div>
+<div class="card" id="compAnswer">VOID Companion is ready.</div></div>
+<div class="card"><h2>Quick calculator</h2><input id="calcInput" placeholder="Example: 25*4+10"><button onclick="calculate()">CALCULATE</button><p id="calcAnswer"></p></div>
+</section>
+
+<section id="identity" class="page">
+<h1>Digital Identity</h1>
+<div class="card"><input id="profileName" placeholder="Display name"><textarea id="profileBio" placeholder="Your bio"></textarea><button onclick="saveProfile()">SAVE PROFILE</button></div>
+<div class="card"><h2 id="profileTitle">VOID USER</h2><p id="profileText" class="muted">Your profile bio appears here.</p></div>
+</section>
+
+<section id="void" class="page">
+<h1>Project VOID</h1><p class="muted">Complete missions and earn XP.</p>
+<div class="card"><h2>Active missions</h2><div id="missionList"></div></div>
+<div class="card"><h2>Create a mission</h2><input id="missionInput" placeholder="Mission name"><button onclick="addMission()">CREATE MISSION</button></div>
+</section>
+
+<section id="settings" class="page">
+<h1>System Settings</h1>
+<div class="card"><h2>Backup</h2><p class="muted">Download a copy of your local VOID X data.</p><button onclick="backup()">EXPORT BACKUP</button><input type="file" id="restoreFile" accept="application/json" onchange="restore(event)"><button class="secondary" onclick="lock()">LOCK VOID X</button></div>
+<div class="card"><h2>Reset data</h2><p class="muted">This permanently clears this browser's saved VOID X data.</p><button class="danger" onclick="resetData()">RESET ALL DATA</button></div>
+</section>
+<footer>VOID X • V1 • LOCAL-FIRST PROTOTYPE</footer>
+</main>
+</div>
+</div>
+
+<script>
+const KEY="voidx_v1_data";
+let data={pinHash:"",goals:[],games:[],skills:[],missions:[
+"Complete one daily goal","Practice a useful skill","Review your weekly progress"
+],xp:0,profile:{name:"",bio:""}};
+
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d)data={...data,...d}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return String(h>>>0)}
+function unlock(){
+let p=document.getElementById("pin").value;if(p.length<4){alert("Use at least 4 digits or characters.");return}
+if(!data.pinHash){data.pinHash=hash(p);save();openApp();alert("Local PIN created. Keep your backup safe.");return}
+if(hash(p)!==data.pinHash){alert("Incorrect PIN.");return}openApp()
+}
+function openApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";render()}
+function lock(){document.getElementById("app").style.display="none";document.getElementById("login").style.display="block";document.getElementById("pin").value=""}
+function show(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");}
+function addGoal(){let v=goalInput.value.trim();if(!v)return;data.goals.push({text:v,done:false});goalInput.value="";save()}
+function finishGoal(i){if(data.goals[i].done)return;data.goals[i].done=true;data.xp+=10;save()}
+function addGame(){let name=gameName.value.trim(),mins=Number(gameMinutes.value),score=Number(gamePerformance.value);if(!name||mins<1||score<0||score>100||gamePerformance.value===""){alert("Enter a game, minutes and score from 0 to 100.");return}data.games.unshift({name,mins,score,date:new Date().toLocaleString()});data.xp+=5;gameName.value="";gameMinutes.value="";gamePerformance.value="";save()}
+function saveSkill(){let name=skillGame.value.trim(),score=Number(skillScore.value);if(!name||skillScore.value===""||score<0||score>100){alert("Enter a game and score from 0 to 100.");return}let found=data.skills.find(x=>x.name.toLowerCase()===name.toLowerCase());if(found)found.score=score;else data.skills.push({name,score});skillGame.value="";skillScore.value="";save()}
+function addMission(){let v=missionInput.value.trim();if(!v)return;data.missions.push(v);missionInput.value="";save()}
+function finishMission(i){if(data.missions[i].done)return;data.missions[i]={text:data.missions[i].text||data.missions[i],done:true};data.xp+=20;save()}
+function saveProfile(){data.profile={name:profileName.value.trim(),bio:profileBio.value.trim()};save()}
+function companion(){let q=compInput.value.trim();if(!q)return;let answer="Try breaking this into one small action, one clear deadline, and one way to check your progress.";if(/hello|hi|hey/i.test(q))answer="VOID Companion online. What are you working on today?";else if(/plan|study|routine/i.test(q))answer="Make a short list: 1) Choose your most important task. 2) Work on it for 20 minutes. 3) Take a short break. 4) Review what you finished.";else if(/confidence|respect/i.test(q))answer="Speak clearly, keep your promises to yourself, and treat others respectfully. Confidence grows through practice.";else if(/idea/i.test(q))answer="Try a daily mission, a skill practice log, or a weekly progress review.";document.getElementById("compAnswer").textContent=answer}
+function speak(){let t=document.getElementById("compAnswer").textContent;if("speechSynthesis"in window)speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+function calculate(){try{let s=calcInput.value.trim();if(!/^[0-9+\-*/().% ]+$/.test(s))throw 0;let r=Function('"use strict";return ('+s+')')();if(!Number.isFinite(r))throw 0;calcAnswer.textContent="Result: "+r}catch(e){calcAnswer.textContent="Enter a valid basic calculation."}}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="VOID-X-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.goals)||!Array.isArray(d.games))throw 0;data={...data,...d};save();alert("Backup restored.")}catch(x){alert("That backup file is not valid.")}};r.readAsText(f)}
+function resetData(){if(confirm("Delete all VOID X data from this browser? Export a backup first if needed.")){localStorage.removeItem(KEY);location.reload()}}
+function render(){
+xpStat.textContent=data.xp;goalStat.textContent=data.goals.filter(x=>x.done).length;gameStat.textContent=new Set(data.games.map(x=>x.name.toLowerCase())).size;missionStat.textContent=data.missions.filter(x=>x.done).length;
+goalList.innerHTML=data.goals.map((g,i)=>`<div class="item"><span>${g.done?"✅":"◯"} ${esc(g.text)}</span>${g.done?'<span class="pill">DONE</span>':`<button onclick="finishGoal(${i})">DONE</button>`}</div>`).join("")||'<p class="muted">No goals yet.</p>';
+gameList.innerHTML=data.games.map(g=>`<div class="item"><span><b>${esc(g.name)}</b><small>${g.mins} min • ${g.date}</small></span><span class="pill">${g.score}/100</span></div>`).join("")||'<p class="muted">No sessions yet.</p>';
+sessions.textContent=data.games.length;average.textContent=data.games.length?Math.round(data.games.reduce((a,b)=>a+b.score,0)/data.games.length):0;
+skillList.innerHTML=data.skills.map(s=>`<div class="item">${esc(s.name)} <span class="pill">${s.score}/100</span></div>`).join("");
+combined.textContent="Combined score: "+(data.skills.length?Math.round(data.skills.reduce((a,b)=>a+b.score,0)/data.skills.length)+"/100":"—");
+missionList.innerHTML=data.missions.map((m,i)=>{let t=typeof m==="string"?m:m.text;let done=typeof m==="object"&&m.done;return `<div class="item"><span>${done?"✅":"⬡"} ${esc(t)}</span>${done?'<span class="pill">DONE</span>':`<button onclick="finishMission(${i})">COMPLETE</button>`}</div>`}).join("");
+profileName.value=data.profile.name||"";profileBio.value=data.profile.bio||"";profileTitle.textContent=data.profile.name||"VOID USER";profileText.textContent=data.profile.bio||"Your profile bio appears here.";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+load();
+if(data.pinHash)loginInfo.textContent="Enter your local PIN to continue.";
+</script>
+</body>
+</html>
